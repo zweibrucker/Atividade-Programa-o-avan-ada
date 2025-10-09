@@ -1,0 +1,22 @@
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  database: url_shortener_development
+  username: postgres  # Usuário do PostgreSQL
+  password: 'sua_senha'  # A senha que você acabou de definir
+
+test:
+  <<: *default
+  database: url_shortener_test
+  username: postgres
+  password: 'sua_senha'  # Mesma senha aqui
+
+production:
+  <<: *default
+  database: url_shortener_production
+  username: postgres
+  password: <%= ENV["URL_SHORTENER_DATABASE_PASSWORD"] %>
